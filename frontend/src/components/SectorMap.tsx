@@ -2,7 +2,7 @@ import "leaflet/dist/leaflet.css";
 import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip } from "react-leaflet";
 import type { Sector } from "../api";
 import { crore, titleCase, whole } from "../format";
-import { GOLD, NAVY_RAMP } from "../theme";
+import { GOLD, NAVY_RAMP, px } from "../theme";
 
 /** Colour for a position between 0 and 1: darker means more expensive. */
 function colour(share: number) {
@@ -35,7 +35,7 @@ export default function SectorMap({ sectors, selected, onSelect }: Props) {
         <MapContainer
           center={[mean("latitude"), mean("longitude")]}
           zoom={12}
-          className="h-[420px] w-full lg:h-[520px]"
+          className="h-[26.25rem] w-full lg:h-[32.5rem]"
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -47,7 +47,7 @@ export default function SectorMap({ sectors, selected, onSelect }: Props) {
               <CircleMarker
                 key={item.sector}
                 center={[item.latitude, item.longitude]}
-                radius={active ? 13 : 8}
+                radius={px(active ? 13 : 8)}
                 pathOptions={{
                   color: active ? GOLD : "#ffffff",
                   weight: active ? 4 : 2,

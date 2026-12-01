@@ -22,6 +22,28 @@
 }
 
 @layer base {
+  /*
+   * Every size in the app is in rem, so growing the root size on wide screens enlarges the
+   * whole interface evenly. Percentages keep the visitor's own browser font setting.
+   */
+  @media (min-width: 1440px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  @media (min-width: 1800px) {
+    html {
+      font-size: 125%;
+    }
+  }
+
+  @media (min-width: 2400px) {
+    html {
+      font-size: 156.25%;
+    }
+  }
+
   body {
     @apply bg-page text-ink antialiased;
   }
@@ -118,8 +140,10 @@
 }
 
 /* Map: muted tiles let the sector markers carry the colour. */
-.leaflet-container {
+/* The class is doubled so this wins over Leaflet's own stylesheet, which loads later. */
+.leaflet-container.leaflet-container {
   font-family: var(--font-sans);
+  font-size: 0.75rem;
 }
 
 .leaflet-tile-pane {

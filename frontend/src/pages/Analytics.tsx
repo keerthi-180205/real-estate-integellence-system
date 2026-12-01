@@ -15,7 +15,7 @@ import EChart from "../components/EChart";
 import SectorMap from "../components/SectorMap";
 import { Async, Card, DataTable, PageHeader, Reveal, Select } from "../components/ui";
 import { crore, titleCase, whole } from "../format";
-import { axis, CHART_HEIGHT, chartBase, GOLD, grid, MUTED, NAVY, NAVY_RAMP, tooltip } from "../theme";
+import { axis, CHART_HEIGHT, chartBase, GOLD, grid, MUTED, NAVY, NAVY_RAMP, px, tooltip } from "../theme";
 
 const OVERALL = "Overall";
 
@@ -127,7 +127,7 @@ function WordCloudCard({
           onChange={(value) => onSelect(value === OVERALL ? null : value)}
         />
       </div>
-      <Async state={cloud} height={460}>
+      <Async state={cloud} height={px(460)}>
         {(data) => <WordCloudChart data={data} />}
       </Async>
     </Card>
@@ -145,10 +145,10 @@ function WordCloudChart({ data }: { data: WordCloudData }) {
           type: "wordCloud",
           width: "100%",
           height: "100%",
-          sizeRange: [11, 42],
+          sizeRange: [px(11), px(42)],
           rotationRange: [0, 90],
           rotationStep: 90,
-          gridSize: 7,
+          gridSize: px(7),
           layoutAnimation: true,
           textStyle: {
             fontFamily: "Inter Variable, sans-serif",
@@ -168,7 +168,7 @@ function WordCloudChart({ data }: { data: WordCloudData }) {
 
   return (
     <>
-      <EChart option={option} height={460} label="Word cloud of common property features" />
+      <EChart option={option} height={px(460)} label="Word cloud of common property features" />
       <DataTable columns={["Word or phrase", "Mentions"]} rows={data.words.map((w) => [w.name, whole(w.value)])} />
     </>
   );
@@ -190,7 +190,7 @@ function AreaPriceCard() {
         </Select>
       }
     >
-      <Async state={points} height={CHART_HEIGHT + 60}>
+      <Async state={points} height={CHART_HEIGHT + px(60)}>
         {(data) => <AreaPriceChart points={data} />}
       </Async>
     </Card>
@@ -202,7 +202,7 @@ function AreaPriceChart({ points }: { points: AreaPricePoint[] }) {
     const bedrooms = points.map((point) => point.bedRoom);
     return {
       ...chartBase,
-      grid: { ...grid, top: 72 },
+      grid: { ...grid, top: px(72) },
       tooltip: {
         ...tooltip,
         formatter: ({ value }: { value: [number, number, number, string] }) =>
@@ -211,7 +211,7 @@ function AreaPriceChart({ points }: { points: AreaPricePoint[] }) {
           )}`,
       },
       // On its own row below the bedroom scale, so the two never collide on narrow screens.
-      toolbox: { feature: { dataZoom: {}, restore: {} }, right: 4, top: 28, iconStyle: { borderColor: MUTED } },
+      toolbox: { feature: { dataZoom: {}, restore: {} }, right: 4, top: px(28), itemSize: px(15), iconStyle: { borderColor: MUTED } },
       dataZoom: [
         { type: "inside", xAxisIndex: 0, filterMode: "empty", zoomOnMouseWheel: "ctrl" },
         { type: "inside", yAxisIndex: 0, filterMode: "empty", zoomOnMouseWheel: "ctrl" },
@@ -224,10 +224,10 @@ function AreaPriceChart({ points }: { points: AreaPricePoint[] }) {
         orient: "horizontal",
         left: 0,
         top: 0,
-        itemHeight: 110,
-        itemWidth: 12,
+        itemHeight: px(110),
+        itemWidth: px(12),
         text: ["More bedrooms", "Fewer"],
-        textStyle: { color: MUTED, fontSize: 12 },
+        textStyle: { color: MUTED, fontSize: px(12) },
         calculable: true,
         inRange: { color: NAVY_RAMP },
       },
@@ -236,7 +236,7 @@ function AreaPriceChart({ points }: { points: AreaPricePoint[] }) {
       series: [
         {
           type: "scatter",
-          symbolSize: 8,
+          symbolSize: px(8),
           itemStyle: { opacity: 0.85, borderColor: "#ffffff", borderWidth: 0.5 },
           emphasis: { scale: 1.8, itemStyle: { borderColor: GOLD, borderWidth: 2, opacity: 1 } },
           data: points.map((p) => [p.built_up_area, p.price, p.bedRoom, p.sector]),
@@ -245,7 +245,7 @@ function AreaPriceChart({ points }: { points: AreaPricePoint[] }) {
     };
   }, [points]);
 
-  return <EChart option={option} height={CHART_HEIGHT + 60} label="Scatter plot of built-up area against price" />;
+  return <EChart option={option} height={CHART_HEIGHT + px(60)} label="Scatter plot of built-up area against price" />;
 }
 
 function BhkCard({ names }: { names: string[] }) {
@@ -278,14 +278,14 @@ function BhkChart({ counts }: { counts: BhkCount[] }) {
     return {
       ...chartBase,
       tooltip: { ...tooltip, formatter: "<strong>{d}%</strong><br/>{b}: {c} listings" },
-      legend: { bottom: 0, icon: "circle", itemWidth: 8, textStyle: { color: MUTED, fontSize: 12 } },
+      legend: { bottom: 0, icon: "circle", itemWidth: px(8), itemHeight: px(8), textStyle: { color: MUTED, fontSize: px(12) } },
       series: [
         {
           type: "pie",
           radius: ["44%", "70%"],
           center: ["50%", "45%"],
           itemStyle: { borderColor: "#ffffff", borderWidth: 2, borderRadius: 4 },
-          label: { formatter: "{d}%", color: MUTED, fontSize: 12 },
+          label: { formatter: "{d}%", color: MUTED, fontSize: px(12) },
           emphasis: { scaleSize: 7 },
           data: [...slices].map(([bedrooms, count]) => ({
             name: bedrooms === 6 ? "6+ BHK" : `${bedrooms} BHK`,
@@ -351,14 +351,14 @@ function BhkPriceChart({ boxes }: { boxes: BhkPrice[] }) {
       series: [
         {
           type: "boxplot",
-          boxWidth: [12, 48],
+          boxWidth: [px(12), px(48)],
           itemStyle: { color: "#dbe3f0", borderColor: NAVY, borderWidth: 1.5 },
           emphasis: { itemStyle: { borderColor: GOLD, borderWidth: 2.5 } },
           data: boxes.map((box) => [box.low, box.q1, box.median, box.q3, box.high]),
         },
         {
           type: "scatter",
-          symbolSize: 6,
+          symbolSize: px(6),
           itemStyle: { color: NAVY, opacity: 0.45 },
           data: boxes.flatMap((box, index) => box.outliers.map((price) => [index, price])),
         },
@@ -437,7 +437,7 @@ function DistributionChart({ data }: { data: PriceDistribution }) {
     return {
       ...chartBase,
       grid,
-      legend: { top: 0, right: 0, data: ["House", "Flat"], textStyle: { color: MUTED, fontSize: 12 } },
+      legend: { top: 0, right: 0, data: ["House", "Flat"], textStyle: { color: MUTED, fontSize: px(12) } },
       tooltip: {
         ...tooltip,
         trigger: "item",
@@ -446,7 +446,7 @@ function DistributionChart({ data }: { data: PriceDistribution }) {
           `<strong>${crore(value[0])}</strong><br/>${seriesName} density ${value[1].toFixed(3)}`,
       },
       xAxis: axis("Price (₹ Cr)", { type: "value", min: 0 }),
-      yAxis: axis("Density", { type: "value", nameGap: 42 }),
+      yAxis: axis("Density", { type: "value", nameGap: px(42) }),
       series,
     };
   }, [data]);
