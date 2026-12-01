@@ -1,0 +1,73 @@
+{
+  "held_out": {
+    "train_rows": 2843,
+    "test_rows": 711,
+    "mae_cr": 0.44746600514725793,
+    "mae_cr_without_coordinates": 0.4613410355848602,
+    "median_error_cr": 0.15289454460144047,
+    "mape": 0.1743074437697149,
+    "r2_log": 0.9188303631176548,
+    "r2_price": 0.8542719943677316,
+    "mean_price_cr": 2.4369479606188467,
+    "median_price_cr": 1.45,
+    "range_coverage": 0.8213783403656821,
+    "range_median_width_cr": 0.9793444871902466,
+    "fixed_range_coverage": 0.6146272855133614,
+    "by_price": [
+      {
+        "range_cr": "Under 1",
+        "listings": 187,
+        "mae_cr": 0.13420811193512083,
+        "coverage": 0.7540106951871658,
+        "median_width_cr": 0.5736345648765564
+      },
+      {
+        "range_cr": "1-2",
+        "listings": 271,
+        "mae_cr": 0.1994620086258188,
+        "coverage": 0.8892988929889298,
+        "median_width_cr": 0.8683022260665894
+      },
+      {
+        "range_cr": "2-3",
+        "listings": 101,
+        "mae_cr": 0.3335321315444342,
+        "coverage": 0.8514851485148515,
+        "median_width_cr": 1.3916031122207642
+      },
+      {
+        "range_cr": "3-5",
+        "listings": 61,
+        "mae_cr": 0.8051266613944632,
+        "coverage": 0.8524590163934426,
+        "median_width_cr": 2.264936923980713
+      },
+      {
+        "range_cr": "5 and above",
+        "listings": 91,
+        "mae_cr": 1.7164586457053386,
+        "coverage": 0.7032967032967034,
+        "median_width_cr": 4.3534016609191895
+      }
+    ]
+  },
+  "cross_validation": {
+    "XGBoost": {
+      "mae_cr": 0.4578327703458818,
+      "r2_price": 0.8369174449331345
+    },
+    "XGBoost without coordinates": {
+      "mae_cr": 0.4778903603153203,
+      "r2_price": 0.8296191770431948
+    },
+    "Random Forest": {
+      "mae_cr": 0.46177837371403685,
+      "r2_price": 0.8336444904861177
+    },
+    "Linear Regression (no coordinates)": {
+      "mae_cr": 0.7200539486515426,
+      "r2_price": 0.6154410604953076
+    }
+  },
+  "folds_improved_by_coordinates": 10
+}

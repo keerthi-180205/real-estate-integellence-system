@@ -1,0 +1,11 @@
+# Extra packages used only by the notebooks in notebook/.
+-r requirements.txt
+jupyter
+matplotlib
+seaborn
+plotly
+folium
+branca
+rapidfuzz
+ydata-profiling
+streamlit

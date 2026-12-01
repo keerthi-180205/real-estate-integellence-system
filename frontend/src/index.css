@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy: #172b4d;
+  --color-navy-deep: #102039;
+  --color-page: #f4f6f9;
+  --color-gold: #c6a15b;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-success: #26916d;
+
+  --shadow-card: 0 1px 2px rgb(16 32 57 / 0.04), 0 4px 16px rgb(16 32 57 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(16 32 57 / 0.06), 0 14px 32px rgb(16 32 57 / 0.11);
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-navy tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared button shape; a utility so the colour variants below can build on it. */
+@utility btn {
+  @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply border-line shadow-card hover:shadow-lift relative min-w-0 rounded-xl border bg-white transition-shadow duration-300 focus-within:z-20;
+  }
+
+  .eyebrow {
+    @apply text-muted text-xs font-semibold tracking-wider uppercase;
+  }
+
+  .control {
+    @apply border-line text-ink hover:border-navy/30 focus:border-navy focus:ring-navy/10 h-11 w-full rounded-lg border bg-white px-3 text-sm outline-none transition duration-200 focus:ring-4 focus-visible:outline-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-navy hover:bg-navy-deep text-white shadow-sm hover:shadow-md;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-navy-deep shadow-sm hover:bg-[#d3b172] hover:shadow-md;
+  }
+
+  .skeleton {
+    @apply bg-line/70 animate-pulse rounded-lg;
+  }
+
+  /* A faint measurement grid: the only decoration on dark surfaces. */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* Animations fill "backwards" only, so no stacking context lingers over dropdowns. */
+  .enter {
+    animation: enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .pop {
+    animation: pop 0.18s ease-out backwards;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+}
+
+/* Map: muted tiles let the sector markers carry the colour. */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.9) brightness(1.04) contrast(0.95);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-tooltip {
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lift);
+  color: var(--color-ink);
+}
+
+.leaflet-interactive {
+  transition:
+    stroke-width 0.2s ease,
+    fill-opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

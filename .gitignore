@@ -86,3 +86,7 @@ Thumbs.db
 # *.csv
 # *.pkl
 # *.html
+
+# Frontend
+node_modules/
+frontend/dist/
