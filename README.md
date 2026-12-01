@@ -1,4 +1,4 @@
-# 🏠 Gurgaon Real Estate Hub
+# Gurgaon Real Estate Hub
 
 A web app for the Gurgaon property market: estimate a property's price, explore market analytics and discover similarly located apartments. The interface is built with React, and a FastAPI service runs the machine learning model.
 
@@ -8,7 +8,7 @@ Asking prices in Gurgaon vary widely with sector, size and property features, wh
 
 ## Data
 
-The data is a publicly shared set of Gurgaon residential listings from [99acres](https://www.99acres.com) that is also used in a popular course project. It was not collected for this repository. It is a fixed snapshot of asking prices, so estimates do not reflect current market rates.
+The data is a publicly shared set of Gurgaon residential listings from [99acres](https://www.99acres.com). It is a fixed snapshot of asking prices, so estimates do not reflect current market rates.
 
 | Stage | File in `data/` | Rows |
 |---|---|---|
@@ -86,16 +86,6 @@ The wider range reflects how uncertain the estimates really are.
 | Linear Regression (without coordinates) | ₹72.0 lakh | 0.615 |
 
 XGBoost and Random Forest are very close. Only XGBoost was tuned, using part of this data.
-
-## What differs from the course project
-
-The dataset and overall modelling workflow follow the course project. This repository differs in these ways:
-
-- **Location features:** sector coordinates as model inputs, which lowered cross-validated MAE by about 4%.
-- **Price range:** a calibrated range that varies with the property, in place of a fixed width.
-- **Web app:** a React and TypeScript interface with a FastAPI service, in place of Streamlit.
-- **Deployment:** a single Docker image with pinned library versions, and a script that retrains the model.
-- **Input checks:** the API rejects unknown categories and impossible areas.
 
 ## Known limitations
 
